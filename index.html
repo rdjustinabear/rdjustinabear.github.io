@@ -3,12 +3,231 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome to Roghann Justin Abear's website!</title>
+    <meta name="description" content="Meet Roghann Justin Abear, a Computer Science senior at UNC Charlotte.">
+    <title>Roghann Justin Abear | About Me</title>
+    <link rel="icon" href="itis3135/hobby/images/favicon.svg" type="image/svg+xml">
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #39251d;
+            --muted: #745a45;
+            --panel: #fff4dc;
+            --accent: #a6312d;
+            --accent-dark: #70211e;
+            --line: #c98347;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            color: var(--ink);
+            background-color: #6d3d22;
+            background-image:
+                linear-gradient(rgb(38 17 10 / 48%), rgb(38 17 10 / 58%)),
+                url("images/reimu-at-shrine-background.jpg");
+            background-position: center;
+            background-size: cover;
+            background-attachment: fixed;
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.7;
+        }
+
+        header,
+        main,
+        footer {
+            width: min(92%, 58rem);
+            margin-inline: auto;
+        }
+
+        header {
+            padding: 2rem 1rem 1.25rem;
+            color: var(--panel);
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #ffe2b7;
+            font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+            font-size: clamp(2rem, 7vw, 3.5rem);
+            line-height: 1.15;
+            text-shadow: 0 2px 6px #29120b;
+        }
+
+        header p {
+            margin: 0.45rem 0 0;
+            font-family: Arial, Helvetica, sans-serif;
+            letter-spacing: 0.04em;
+        }
+
+        main {
+            padding: clamp(1.25rem, 5vw, 3rem);
+            background: rgb(255 244 220 / 96%);
+            border: 2px solid var(--line);
+            box-shadow: 0 14px 30px rgb(34 16 8 / 38%);
+        }
+
+        main h2 {
+            color: var(--accent-dark);
+            line-height: 1.25;
+            margin-top: 0;
+            text-align: center;
+        }
+
+        main h3 {
+            color: var(--accent-dark);
+            line-height: 1.25;
+            margin-bottom: 0.4rem;
+        }
+
+        figure {
+            width: min(100%, 14rem);
+            margin: 1rem auto 1.5rem;
+            padding: 0.55rem;
+            background: #f8e5bd;
+            border: 1px solid var(--line);
+            box-shadow: 0 5px 16px rgb(85 42 22 / 18%);
+        }
+
+        figure img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        figcaption {
+            padding-top: 0.4rem;
+            color: var(--accent-dark);
+            font-size: 0.92rem;
+            font-style: italic;
+            text-align: center;
+        }
+
+        dl {
+            margin: 0;
+        }
+
+        dt {
+            margin-top: 0.85rem;
+            color: var(--accent-dark);
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: 700;
+        }
+
+        dd {
+            margin-left: 1.25rem;
+        }
+
+        ol {
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-block: 0.45rem;
+        }
+
+        a {
+            color: var(--accent-dark);
+            font-weight: 700;
+            text-underline-offset: 0.18em;
+        }
+
+        a:hover,
+        a:focus-visible {
+            color: #a6312d;
+        }
+
+        footer {
+            padding: 1rem 0 2rem;
+            color: #fff4dc;
+            font-family: Arial, Helvetica, sans-serif;
+            text-align: center;
+            text-shadow: 0 1px 3px #29120b;
+        }
+
+        footer a {
+            color: #ffe2b7;
+        }
+
+        footer a:hover,
+        footer a:focus-visible {
+            color: #ffe8c8;
+        }
+
+        @media (max-width: 40rem) {
+            body {
+                background-attachment: scroll;
+            }
+
+            header {
+                padding-top: 1.5rem;
+            }
+
+            main {
+                width: 94%;
+            }
+        }
+    </style>
     <script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"></script>
 </head>
 <body>
-    <h1>Welcome to the root!</h1>
-    <a href = "itis3135/">Click to go to my ITIS3135 Site</a>
+    <header>
+        <h1>Roghann Justin Abear</h1>
+        <p><em>Computer Science senior · Software Engineering</em></p>
+    </header>
+    <main>
+        <h2>About Me</h2>
+        <figure>
+            <img src="images/roghann-justin-abear-profile.jpg" alt="Roghann Justin Abear wearing a light blue suit and bow tie" width="350" height="640">
+            <figcaption>Roghann Justin Abear</figcaption>
+        </figure>
+        <p>I am a senior studying Computer Science with a concentration in Software Engineering and interests in web and mobile development. One day, I may try my hand at making my own personal website using what I learn. I look forward to learning more about web development this semester and collaborating with everyone.</p>
+
+        <section>
+            <h3>Background and Work Setup</h3>
+            <dl>
+                <dt>Personal Background</dt>
+                <dd>I was born in Davao City, Mindanao, Philippines, and moved to the United States when I was five years old.</dd>
+
+                <dt>Professional Background</dt>
+                <dd>I have done some freelance work and worked part-time during my freshman year.</dd>
+
+                <dt>Academic Background</dt>
+                <dd>I am majoring in Computer Science, with a concentration in Software Engineering and a focus on web development.</dd>
+
+                <dt>Primary Work Computer</dt>
+                <dd>Lenovo laptop running Windows 11.</dd>
+
+                <dt>Primary Work Location</dt>
+                <dd>My apartment and campus.</dd>
+
+                <dt>Alternate Computer and Location</dt>
+                <dd>A Mac at the campus library and apartment clubhouse.</dd>
+            </dl>
+        </section>
+
+        <section>
+            <h3>Courses I’m Taking and Why</h3>
+            <ol>
+                <li><strong>ITIS 3130 - Human-Centered Computing:</strong> It seemed very interesting and is required for my degree.</li>
+                <li><strong>ITCS 3112 - Design and Implementation of Object-Oriented Systems:</strong> It is a required course.</li>
+                <li><strong>ITIS 4350 - Design Prototyping:</strong> Prototyping is important, and this is also required for my degree.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h3>Something to Remember</h3>
+            <p>I was born and raised in the Philippines, specifically in Davao City on the island of Mindanao.</p>
+        </section>
+    </main>
+    <footer>
+        <p><a href="itis3135/index.html">Visit my ITIS3135 course site</a></p>
+        <p><a href="https://github.com/rdjustinabear">My GitHub profile</a></p>
+    </footer>
     <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
 </body>
 </html>
