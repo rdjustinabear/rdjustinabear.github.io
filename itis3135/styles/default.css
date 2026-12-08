@@ -214,6 +214,33 @@ footer {
 
 footer nav {
     margin-bottom: 1rem;
+    padding: 0.75rem;
+    background: #f4d6a1;
+}
+
+footer nav p {
+    margin: 0;
+    font-size: clamp(0.85rem, 2.2vw, 1.15rem);
+}
+
+footer nav a {
+    display: inline;
+    padding: 0;
+    color: var(--accent-dark);
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    text-decoration: underline;
+}
+
+footer nav a:visited {
+    color: var(--accent-dark);
+}
+
+footer nav a:hover,
+footer nav a:focus-visible {
+    color: var(--accent);
+    background: transparent;
 }
 
 footer p {
