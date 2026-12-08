@@ -167,6 +167,29 @@ main li ol {
     margin-top: 0.5rem;
 }
 
+main.about-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(13rem, 18rem);
+    column-gap: clamp(1.25rem, 4vw, 2.5rem);
+    align-items: start;
+}
+
+main.about-layout > h2,
+main.about-layout > section:last-of-type {
+    grid-column: 1 / -1;
+}
+
+main.about-layout > figure {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    width: auto;
+    margin: 0;
+}
+
+main.about-layout > figure img {
+    width: 100%;
+}
+
 blockquote {
     max-width: 65ch;
     margin: 2rem auto 0;
@@ -254,6 +277,15 @@ footer p {
 
     main {
         width: 94%;
+    }
+
+    main.about-layout {
+        display: block;
+    }
+
+    main.about-layout > figure {
+        max-width: 22rem;
+        margin: 1.5rem auto;
     }
 
     blockquote {

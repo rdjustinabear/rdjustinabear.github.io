@@ -10,29 +10,15 @@
     <script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"></script>
 </head>
 <body>
-    <header>
-        <img src="images/jesting-axolotl-logo.svg" alt="Jesting Axolotl logo" width="72" height="72">
-        <h1>Justin Abear's Jesting Axolotl | ITIS3135</h1>
-        <p><em>World's most hastily done interface.</em></p>
-        <nav aria-label="Course pages">
-            <ul>
-                <li><a href="./" aria-current="page">Home</a></li>
-                <li><a href="introduction.html">Introduction</a></li>
-                <li><a href="contract.html">Contract</a></li>
-            </ul>
-        </nav>
-    </header>
+    <!-- HTMLInclude uses these divs to fetch the shared header and footer. -->
+    <div data-include="components/header.html"></div>
     <main>
         <h2>Home</h2>
         <p>Welcome to my ITIS3135 course site. I am Roghann Justin Abear, a senior studying Computer Science with a concentration in Software Engineering.</p>
-        <p>This site introduces me, shares the course contract, and collects my work for the semester. Start with my <a href="introduction.html">introduction</a> or read the <a href="contract.html">course contract</a>.</p>
+        <p>This site introduces me, shares the course contract, and collects my work for the semester. Start with my <a href="introduction.html">introduction</a>, read the <a href="contract.html">course contract</a>, or learn more <a href="about.html">about me</a>.</p>
     </main>
-    <footer>
-        <nav aria-label="My web profiles">
-            <p><a href="https://webpages.charlotte.edu/rabear/" target="_blank" rel="noopener noreferrer">CLT Web</a> | <a href="https://rdjustinabear.github.io/" target="_blank" rel="noopener noreferrer">GitHub.io</a> | <a href="https://github.com/rdjustinabear" target="_blank" rel="noopener noreferrer">GitHub</a> | <a href="https://www.freecodecamp.org/justinabear" target="_blank" rel="noopener noreferrer">freeCodeCamp</a> | <a href="https://www.codecademy.com/profiles/JustinAbear" target="_blank" rel="noopener noreferrer">Codecademy</a> | <a href="https://www.linkedin.com/in/rjabear/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
-        </nav>
-        <p><a href="https://validator.w3.org/check?uri=referer" target="_blank" rel="noopener noreferrer">HTML Validator</a> | <a href="https://jigsaw.w3.org/css-validator/check/referer" target="_blank" rel="noopener noreferrer">CSS Validator</a></p>
-    </footer>
+    <div data-include="components/footer.html"></div>
+    <script src="scripts/include.min.js"></script>
     <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
 </body>
 </html>

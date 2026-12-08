@@ -10,18 +10,8 @@
     <script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"></script>
 </head>
 <body>
-    <header>
-        <img src="images/jesting-axolotl-logo.svg" alt="Jesting Axolotl logo" width="72" height="72">
-        <h1>Justin Abear's Jesting Axolotl | ITIS3135</h1>
-        <p><em>Curiosity, craft, and thoughtful interfaces.</em></p>
-        <nav aria-label="Course pages">
-            <ul>
-                <li><a href="./">Home</a></li>
-                <li><a href="introduction.html">Introduction</a></li>
-                <li><a href="contract.html" aria-current="page">Contract</a></li>
-            </ul>
-        </nav>
-    </header>
+    <!-- HTMLInclude uses these divs to fetch the shared header and footer. -->
+    <div data-include="components/header.html"></div>
     <main>
         <h2>Contract</h2>
         <p>I, <a href="introduction.html">Roghann Justin Abear</a>, agree to abide by the terms of the course contract in my Fall 2026, ITIS 3135-52/53, Front-End Web Development (Combined) with my instructor, Professor D. I. von Briesen.</p>
@@ -30,12 +20,8 @@
         <p>I understand that the structure and content of this class make it possible to find examples online or view my classmates’ code. I will use these resources only to learn, and I will not copy and paste code except where I have properly given credit. I will never copy code from my classmates.</p>
         <p>Signed: <em>Roghann Justin Abear, December 8, 2026</em></p>
     </main>
-    <footer>
-        <nav aria-label="My web profiles">
-            <p><a href="https://webpages.charlotte.edu/rabear/" target="_blank" rel="noopener noreferrer">CLT Web</a> | <a href="https://rdjustinabear.github.io/" target="_blank" rel="noopener noreferrer">GitHub.io</a> | <a href="https://github.com/rdjustinabear" target="_blank" rel="noopener noreferrer">GitHub</a> | <a href="https://www.freecodecamp.org/justinabear" target="_blank" rel="noopener noreferrer">freeCodeCamp</a> | <a href="https://www.codecademy.com/profiles/JustinAbear" target="_blank" rel="noopener noreferrer">Codecademy</a> | <a href="https://www.linkedin.com/in/rjabear/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
-        </nav>
-        <p><a href="https://validator.w3.org/check?uri=referer" target="_blank" rel="noopener noreferrer">HTML Validator</a> | <a href="https://jigsaw.w3.org/css-validator/check/referer" target="_blank" rel="noopener noreferrer">CSS Validator</a></p>
-    </footer>
+    <div data-include="components/footer.html"></div>
+    <script src="scripts/include.min.js"></script>
     <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
 </body>
 </html>
