@@ -1,0 +1,235 @@
+:root {
+    color-scheme: light;
+    --ink: #39251d;
+    --muted: #745a45;
+    --paper: #e7a65e;
+    --panel: #fff4dc;
+    --accent: #a6312d;
+    --accent-dark: #70211e;
+    --line: #c98347;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    color: var(--ink);
+    background-color: var(--paper);
+    background-image:
+        radial-gradient(ellipse at 16% 12%, rgb(255 241 194 / 42%), transparent 40%),
+        repeating-linear-gradient(3deg, rgb(112 65 28 / 3%) 0 1px, transparent 1px 6px);
+    font-family: Georgia, "Palatino Linotype", serif;
+    line-height: 1.7;
+}
+
+header,
+main,
+footer {
+    width: min(92%, 65rem);
+    margin-inline: auto;
+}
+
+header {
+    padding: 2rem 0 1.4rem;
+    color: var(--panel);
+    text-align: center;
+}
+
+header > img {
+    display: block;
+    width: 4.5rem;
+    height: 4.5rem;
+    margin: 0 auto 0.6rem;
+}
+
+header h1 {
+    margin: 0;
+    color: var(--accent-dark);
+    font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    font-size: clamp(1.7rem, 5vw, 3.2rem);
+    line-height: 1.2;
+    text-shadow: 0 1px 0 var(--panel);
+}
+
+header > p {
+    margin: 0.45rem 0 1rem;
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav a {
+    display: block;
+    padding: 0.35rem 0.85rem;
+    color: var(--accent-dark);
+    background: var(--panel);
+    border: 1px solid var(--accent-dark);
+    border-radius: 999px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+nav a:visited {
+    color: var(--accent-dark);
+}
+
+nav a:hover,
+nav a:focus-visible,
+nav a[aria-current="page"] {
+    color: var(--panel);
+    background: var(--accent-dark);
+}
+
+main {
+    min-height: 24rem;
+    margin-bottom: 2rem;
+    padding: clamp(1.25rem, 5vw, 3rem);
+    background: var(--panel);
+    border: 2px solid var(--line);
+    box-shadow: 0 14px 30px rgb(85 42 22 / 18%);
+}
+
+main h2 {
+    color: var(--accent-dark);
+    line-height: 1.25;
+    margin-top: 0;
+    text-align: center;
+}
+
+main h3 {
+    color: var(--accent-dark);
+    line-height: 1.25;
+    margin-bottom: 0.5rem;
+}
+
+main h6 {
+    margin: 0.5rem 0 1rem;
+    color: var(--accent-dark);
+    font-size: clamp(1.2rem, 3vw, 1.7rem);
+    text-align: center;
+}
+
+figure {
+    max-width: 46rem;
+    margin: 1.5rem auto;
+    padding: 0.65rem;
+    background: #f8e5bd;
+    border: 1px solid var(--line);
+    box-shadow: 0 5px 16px rgb(85 42 22 / 14%);
+}
+
+figure img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-inline: auto;
+}
+
+figcaption {
+    margin-top: 0.5rem;
+    color: var(--accent-dark);
+    font-style: italic;
+    text-align: center;
+}
+
+main > p {
+    max-width: 78ch;
+    margin-inline: auto;
+}
+
+main ul,
+main ol {
+    padding-left: 1.5rem;
+}
+
+main li {
+    margin-block: 0.45rem;
+}
+
+main li ol {
+    margin-top: 0.5rem;
+}
+
+blockquote {
+    max-width: 65ch;
+    margin: 2rem auto 0;
+    padding: 1rem 1.5rem;
+    color: var(--accent-dark);
+    background: #f8e5bd;
+    border-left: 4px solid var(--accent);
+    text-align: center;
+}
+
+blockquote p {
+    margin: 0;
+    font-size: 1.15rem;
+    font-style: italic;
+}
+
+blockquote cite {
+    display: block;
+    margin-top: 0.5rem;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 700;
+}
+
+a {
+    color: var(--accent-dark);
+    font-weight: 700;
+    text-underline-offset: 0.18em;
+}
+
+a:visited {
+    color: var(--accent-dark);
+}
+
+a:hover,
+a:focus-visible {
+    color: var(--accent);
+}
+
+footer {
+    padding: 0 0 2rem;
+    color: var(--muted);
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+}
+
+footer nav {
+    margin-bottom: 1rem;
+}
+
+footer p {
+    margin: 0.6rem 0;
+}
+
+@media (max-width: 42rem) {
+    header {
+        padding-top: 1.5rem;
+    }
+
+    main {
+        width: 94%;
+    }
+
+    blockquote {
+        padding: 0.85rem 1rem;
+    }
+}
