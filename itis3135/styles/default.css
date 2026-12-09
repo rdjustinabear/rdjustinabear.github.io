@@ -213,6 +213,208 @@ blockquote cite {
     font-weight: 700;
 }
 
+main.image-page > section {
+    margin-block: 2rem;
+}
+
+main.image-page hr {
+    margin: 2rem 0;
+    border: 0;
+    border-top: 2px solid var(--line);
+}
+
+main.image-page article {
+    margin-block: 2rem;
+}
+
+.image-format-links,
+.image-variants,
+.image-comparison {
+    display: grid;
+    gap: 0.85rem;
+    padding: 0;
+}
+
+.image-format-links {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 1rem 0;
+    list-style: none;
+}
+
+.image-format-links li {
+    margin: 0;
+}
+
+.image-format-links a {
+    display: block;
+    height: 100%;
+    padding: 0.65rem;
+    background: #f4d6a1;
+    border: 1px solid var(--line);
+    text-align: center;
+}
+
+.image-variants {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    list-style: none;
+}
+
+.ocean-height-reduced {
+    aspect-ratio: 600 / 603;
+    object-fit: fill;
+}
+
+.ocean-height-reduced-again {
+    aspect-ratio: 600 / 404;
+    object-fit: fill;
+}
+
+.ocean-width-reduced {
+    aspect-ratio: 402 / 900;
+    object-fit: fill;
+}
+
+.ocean-width-reduced-again {
+    aspect-ratio: 269 / 900;
+    object-fit: fill;
+}
+
+.hand-height-reduced {
+    aspect-ratio: 600 / 536;
+    object-fit: fill;
+}
+
+.hand-height-reduced-again {
+    aspect-ratio: 600 / 359;
+    object-fit: fill;
+}
+
+.hand-width-reduced {
+    aspect-ratio: 402 / 800;
+    object-fit: fill;
+}
+
+.hand-width-reduced-again {
+    aspect-ratio: 269 / 800;
+    object-fit: fill;
+}
+
+.image-comparison {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.image-variants figure,
+.image-comparison figure {
+    width: 100%;
+    margin: 0;
+    padding: 0.45rem;
+}
+
+.image-variants figcaption,
+.image-comparison figcaption {
+    font-size: 0.92rem;
+}
+
+.image-comparison img {
+    width: 100%;
+}
+
+main form {
+    max-width: 52rem;
+    margin-inline: auto;
+}
+
+form fieldset {
+    margin: 1.5rem 0;
+    padding: 1rem;
+    background: #fffaf0;
+    border: 1px solid var(--line);
+}
+
+form legend {
+    padding-inline: 0.45rem;
+    color: var(--accent-dark);
+    font-weight: 700;
+}
+
+form label {
+    display: block;
+    margin: 0.85rem 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 700;
+}
+
+form input:not([type="file"]),
+form textarea {
+    display: block;
+    width: 100%;
+    margin-top: 0.3rem;
+    padding: 0.6rem;
+    color: var(--ink);
+    /* White input surfaces improve contrast against the cream form panels. */
+    background: #fff;
+    border: 1px solid var(--muted);
+    border-radius: 0.2rem;
+    font: inherit;
+}
+
+form input[type="file"] {
+    display: block;
+    width: 100%;
+    margin-top: 0.3rem;
+    font: inherit;
+}
+
+form textarea {
+    min-height: 5rem;
+    resize: vertical;
+}
+
+form input:focus-visible,
+form textarea:focus-visible,
+form button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.course-entry {
+    background: var(--panel);
+}
+
+.course-entry button,
+.form-actions button,
+.form-actions a {
+    display: inline-block;
+    padding: 0.55rem 0.9rem;
+    color: var(--panel);
+    background: var(--accent-dark);
+    border: 1px solid var(--accent-dark);
+    border-radius: 0.25rem;
+    font: 700 1rem Arial, Helvetica, sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.course-entry button:hover,
+.form-actions button:hover,
+.form-actions a:hover {
+    color: var(--panel);
+    background: var(--accent);
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+}
+
+.form-image-preview {
+    max-width: 12rem;
+    height: auto;
+}
+
 a {
     color: var(--accent-dark);
     font-weight: 700;
@@ -286,6 +488,19 @@ footer p {
     main.about-layout > figure {
         max-width: 22rem;
         margin: 1.5rem auto;
+    }
+
+    .image-format-links,
+    .image-variants {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .image-comparison {
+        grid-template-columns: 1fr;
+    }
+
+    form fieldset {
+        padding: 0.75rem;
     }
 
     blockquote {

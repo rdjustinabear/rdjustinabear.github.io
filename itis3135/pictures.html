@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A comparison of image formats, resizing, and proportions.">
+    <title>Justin Abear's Jesting Axolotl | ITIS3135 | Everything Pictures</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles/default.css">
+    <script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- The div include targets load shared components; layout classes group responsive image comparisons. -->
+    <div data-include="components/header.html"></div>
+    <main class="image-page">
+        <h2>Everything Pictures</h2>
+        <p>This page compares image formats, file sizes, proportional resizing, and image quality. Each section starts with an untouched source image, then demonstrates format conversions and ways that correct or incorrect resizing changes how an image appears.</p>
+
+        <section>
+            <h3>Image Manipulation with an Ocean Photo from Pexels</h3>
+            <p>I chose this detailed color photograph of ocean waves because its surf and shoreline make changes in color and image quality easy to see. Pexels credits the photo, titled “Nothing Ahead,” to <a href="https://www.pexels.com/@ian-panelo/" target="_blank" rel="noopener noreferrer">Ian Panelo</a>, a photographer based in the Philippines with a large Pexels gallery. The original is a 3955 × 5933 pixel JPEG, 3,816,436 bytes (about 3.82 MB / 3.64 MiB). You can <a href="https://www.pexels.com/photo/vibrant-ocean-waves-crashing-on-sandy-beach-35376119/" target="_blank" rel="noopener noreferrer">view the photo on Pexels</a>.</p>
+
+            <article>
+                <h4>Original Image and Format Variants</h4>
+                <p>The original file is <code>vibrant-ocean-waves-35376119@ian-panelo_pexels.jpg</code>. Open each file in a new tab to compare the original JPEG, a GIF conversion, a grayscale JPEG, and a black-and-white JPEG.</p>
+                <ul class="image-format-links">
+                    <li><a href="images/vibrant-ocean-waves-35376119@ian-panelo_pexels.jpg" target="_blank" rel="noopener noreferrer">Original image (JPEG)</a></li>
+                    <li><a href="images/vibrant-ocean-waves-35376119@ian-panelo_pexels-original.gif" target="_blank" rel="noopener noreferrer">Original image as a GIF</a></li>
+                    <li><a href="images/vibrant-ocean-waves-35376119@ian-panelo_pexels-grayscale.jpg" target="_blank" rel="noopener noreferrer">Grayscale JPEG</a></li>
+                    <li><a href="images/vibrant-ocean-waves-35376119@ian-panelo_pexels-black-and-white.jpg" target="_blank" rel="noopener noreferrer">Black-and-white JPEG</a></li>
+                </ul>
+                <figure>
+                    <img src="images/vibrant-ocean-waves-35376119@ian-panelo_pexels.jpg" alt="Ocean waves roll toward a sandy shoreline under a bright sky." width="3955" height="5933" loading="lazy">
+                    <figcaption>Original color photograph, “Nothing Ahead,” by Ian Panelo on Pexels.</figcaption>
+                </figure>
+            </article>
+
+            <article>
+                <h4>Downsizing the Original with CSS</h4>
+                <p>This uses the full-resolution original and changes only its displayed width. The inline width is about 20% of the source image, and its height remains automatic so the original proportions are preserved.</p>
+                <!-- These two inline styles demonstrate proportional CSS resizing; the distortion examples use stylesheet classes. -->
+                <figure>
+                    <img src="images/vibrant-ocean-waves-35376119@ian-panelo_pexels.jpg" alt="The original ocean photograph displayed at a smaller size without changing its proportions." width="3955" height="5933" style="width: 791px; max-width: 100%; height: auto;" loading="lazy">
+                    <figcaption>The source remains 3955 × 5933 pixels; CSS scales its display size proportionally.</figcaption>
+                </figure>
+            </article>
+
+            <article>
+                <h4>Proper Reduction of the Image with an Editor</h4>
+                <p>This separate JPEG was resized from the original to 600 pixels wide. Its 600 × 900 pixel dimensions preserve the source proportions while reducing the download size for a browser-sized image.</p>
+                <figure>
+                    <img src="images/vibrant-ocean-waves-35376119@ian-panelo_pexels-proper-600x900.jpg" alt="A correctly proportioned 600-pixel-wide reduction of the ocean photograph." width="600" height="900" loading="lazy">
+                    <figcaption>Properly reduced copy: 600 × 900 pixels.</figcaption>
+                </figure>
+            </article>
+
+            <article>
+                <h4>Improper Image Proportions with CSS</h4>
+                <p>Each image below starts from the same correctly reduced 600 × 900 JPEG. The CSS aspect-ratio rules intentionally override the natural proportions. The linked saved copies have the same altered dimensions.</p>
+                <div class="image-variants">
+                    <figure>
+                        <img class="ocean-height-reduced" src="images/vibrant-ocean-waves-35376119@ian-panelo_pexels-proper-600x900.jpg" alt="Ocean photo squeezed vertically to a 600 by 603 proportion." width="600" height="900" loading="lazy">
+                        <figcaption>Height reduced about 33%: 600 × 603. <a href="images/vibrant-ocean-waves-35376119@ian-panelo_pexels-height-reduced-600x603.jpg" target="_blank" rel="noopener noreferrer">Saved variant</a>.</figcaption>
+                    </figure>
+                    <figure>
+                        <img class="ocean-height-reduced-again" src="images/vibrant-ocean-waves-35376119@ian-panelo_pexels-proper-600x900.jpg" alt="Ocean photo squeezed vertically a second time to a 600 by 404 proportion." width="600" height="900" loading="lazy">
+                        <figcaption>Height reduced another 33%: 600 × 404. <a href="images/vibrant-ocean-waves-35376119@ian-panelo_pexels-height-reduced-again-600x404.jpg" target="_blank" rel="noopener noreferrer">Saved variant</a>.</figcaption>
+                    </figure>
+                    <figure>
+                        <img class="ocean-width-reduced" src="images/vibrant-ocean-waves-35376119@ian-panelo_pexels-proper-600x900.jpg" alt="Ocean photo squeezed horizontally to a 402 by 900 proportion." width="600" height="900" loading="lazy">
+                        <figcaption>Width reduced about 33%: 402 × 900. <a href="images/vibrant-ocean-waves-35376119@ian-panelo_pexels-width-reduced-402x900.jpg" target="_blank" rel="noopener noreferrer">Saved variant</a>.</figcaption>
+                    </figure>
+                    <figure>
+                        <img class="ocean-width-reduced-again" src="images/vibrant-ocean-waves-35376119@ian-panelo_pexels-proper-600x900.jpg" alt="Ocean photo squeezed horizontally a second time to a 269 by 900 proportion." width="600" height="900" loading="lazy">
+                        <figcaption>Width reduced another 33%: 269 × 900. <a href="images/vibrant-ocean-waves-35376119@ian-panelo_pexels-width-reduced-again-269x900.jpg" target="_blank" rel="noopener noreferrer">Saved variant</a>.</figcaption>
+                    </figure>
+                </div>
+            </article>
+
+            <article>
+                <h4>Improper Enlarging with CSS</h4>
+                <p>Both images use the same display sizing. The second source was reduced to one quarter of the correctly resized image's width and height before being enlarged in the browser, so it appears less detailed.</p>
+                <div class="image-comparison">
+                    <figure>
+                        <img src="images/vibrant-ocean-waves-35376119@ian-panelo_pexels-proper-600x900.jpg" alt="The full-quality 600 by 900 ocean image displayed at the comparison size." width="600" height="900" loading="lazy">
+                        <figcaption>600 × 900 source, displayed at the comparison size.</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="images/vibrant-ocean-waves-35376119@ian-panelo_pexels-low-quality-150x225.jpg" alt="The 150 by 225 ocean image enlarged to the same comparison size, showing reduced detail." width="600" height="900" loading="lazy">
+                        <figcaption>150 × 225 source enlarged with the same CSS; detail is visibly poorer.</figcaption>
+                    </figure>
+                </div>
+            </article>
+        </section>
+
+        <hr>
+
+        <section>
+            <h3>Image Manipulation with My Hand and a Tissue Box</h3>
+            <p>I took this color photograph of my hand next to a tissue box. The square top face gives a geometric reference beside the hand; the viewing angle makes the tissue opening look oval. This original JPEG is 768 × 1024 pixels and 165,503 bytes (about 0.17 MB / 0.16 MiB).</p>
+
+            <article>
+                <h4>Original Image and Format Variants</h4>
+                <p>The original file is <code>hand-next-to-tissue-box@justin-abear.jpg</code>. Open each file in a new tab to compare the original JPEG, a GIF conversion, a grayscale JPEG, and a black-and-white JPEG.</p>
+                <ul class="image-format-links">
+                    <li><a href="images/hand-next-to-tissue-box@justin-abear.jpg" target="_blank" rel="noopener noreferrer">Original image (JPEG)</a></li>
+                    <li><a href="images/hand-next-to-tissue-box@justin-abear-original.gif" target="_blank" rel="noopener noreferrer">Original image as a GIF</a></li>
+                    <li><a href="images/hand-next-to-tissue-box@justin-abear-grayscale.jpg" target="_blank" rel="noopener noreferrer">Grayscale JPEG</a></li>
+                    <li><a href="images/hand-next-to-tissue-box@justin-abear-black-and-white.jpg" target="_blank" rel="noopener noreferrer">Black-and-white JPEG</a></li>
+                </ul>
+                <figure>
+                    <img src="images/hand-next-to-tissue-box@justin-abear.jpg" alt="Justin's hand beside a roughly square tissue box on a desk." width="768" height="1024" loading="lazy">
+                    <figcaption>My hand beside the square top of a tissue box.</figcaption>
+                </figure>
+            </article>
+
+            <article>
+                <h4>Downsizing the Original with CSS</h4>
+                <p>This inline CSS displays the original at about 20% of its source width. The automatic height keeps its proportions intact without creating another image file.</p>
+                <figure>
+                    <img src="images/hand-next-to-tissue-box@justin-abear.jpg" alt="The original hand and tissue-box photograph displayed at a smaller size without changing its proportions." width="768" height="1024" style="width: 154px; max-width: 100%; height: auto;" loading="lazy">
+                    <figcaption>The source remains 768 × 1024 pixels; CSS reduces its display size proportionally.</figcaption>
+                </figure>
+            </article>
+
+            <article>
+                <h4>Proper Reduction of the Image with an Editor</h4>
+                <p>This separate JPEG is 600 pixels wide and keeps the original 3:4 proportions. Its width and height attributes reserve the correct layout space as the image loads.</p>
+                <figure>
+                    <img src="images/hand-next-to-tissue-box@justin-abear-proper-600x800.jpg" alt="A correctly proportioned 600-pixel-wide reduction of the hand and tissue-box photograph." width="600" height="800" loading="lazy">
+                    <figcaption>Properly reduced copy: 600 × 800 pixels.</figcaption>
+                </figure>
+            </article>
+
+            <article>
+                <h4>Improper Image Proportions with CSS</h4>
+                <p>Each image below starts from the same correctly reduced 600 × 800 JPEG. The CSS aspect-ratio rules intentionally override the natural proportions. The linked saved copies have the same altered dimensions.</p>
+                <div class="image-variants">
+                    <figure>
+                        <img class="hand-height-reduced" src="images/hand-next-to-tissue-box@justin-abear-proper-600x800.jpg" alt="Hand and tissue-box photo squeezed vertically to a 600 by 536 proportion." width="600" height="800" loading="lazy">
+                        <figcaption>Height reduced about 33%: 600 × 536. <a href="images/hand-next-to-tissue-box@justin-abear-height-reduced-600x536.jpg" target="_blank" rel="noopener noreferrer">Saved variant</a>.</figcaption>
+                    </figure>
+                    <figure>
+                        <img class="hand-height-reduced-again" src="images/hand-next-to-tissue-box@justin-abear-proper-600x800.jpg" alt="Hand and tissue-box photo squeezed vertically a second time to a 600 by 359 proportion." width="600" height="800" loading="lazy">
+                        <figcaption>Height reduced another 33%: 600 × 359. <a href="images/hand-next-to-tissue-box@justin-abear-height-reduced-again-600x359.jpg" target="_blank" rel="noopener noreferrer">Saved variant</a>.</figcaption>
+                    </figure>
+                    <figure>
+                        <img class="hand-width-reduced" src="images/hand-next-to-tissue-box@justin-abear-proper-600x800.jpg" alt="Hand and tissue-box photo squeezed horizontally to a 402 by 800 proportion." width="600" height="800" loading="lazy">
+                        <figcaption>Width reduced about 33%: 402 × 800. <a href="images/hand-next-to-tissue-box@justin-abear-width-reduced-402x800.jpg" target="_blank" rel="noopener noreferrer">Saved variant</a>.</figcaption>
+                    </figure>
+                    <figure>
+                        <img class="hand-width-reduced-again" src="images/hand-next-to-tissue-box@justin-abear-proper-600x800.jpg" alt="Hand and tissue-box photo squeezed horizontally a second time to a 269 by 800 proportion." width="600" height="800" loading="lazy">
+                        <figcaption>Width reduced another 33%: 269 × 800. <a href="images/hand-next-to-tissue-box@justin-abear-width-reduced-again-269x800.jpg" target="_blank" rel="noopener noreferrer">Saved variant</a>.</figcaption>
+                    </figure>
+                </div>
+            </article>
+
+            <article>
+                <h4>Improper Enlarging with CSS</h4>
+                <p>Both images use the same display sizing. The second source was reduced to one quarter of the correctly resized image's width and height before being enlarged in the browser, so it appears less detailed.</p>
+                <div class="image-comparison">
+                    <figure>
+                        <img src="images/hand-next-to-tissue-box@justin-abear-proper-600x800.jpg" alt="The full-quality 600 by 800 hand and tissue-box image displayed at the comparison size." width="600" height="800" loading="lazy">
+                        <figcaption>600 × 800 source, displayed at the comparison size.</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="images/hand-next-to-tissue-box@justin-abear-low-quality-150x200.jpg" alt="The 150 by 200 hand and tissue-box image enlarged to the same comparison size, showing reduced detail." width="600" height="800" loading="lazy">
+                        <figcaption>150 × 200 source enlarged with the same CSS; detail is visibly poorer.</figcaption>
+                    </figure>
+                </div>
+            </article>
+        </section>
+    </main>
+    <div data-include="components/footer.html"></div>
+    <script src="scripts/include.min.js"></script>
+    <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
+</body>
+</html>
