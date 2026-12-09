@@ -100,14 +100,14 @@
             department: row.querySelector("[data-course-department]").value.trim(),
             number: row.querySelector("[data-course-number]").value.trim(),
             title: row.querySelector("[data-course-title]").value.trim(),
-            reason: row.querySelector("[data-course-reason]").value.trim(),
+            reason: row.querySelector("[data-course-reason]").value.trim()
         }));
     }
 
     function collectProfileLinks() {
         return Array.from({ length: 6 }, (_, index) => ({
             label: fieldValue(`linkLabel${index + 1}`),
-            url: fieldValue(`linkUrl${index + 1}`),
+            url: fieldValue(`linkUrl${index + 1}`)
         }));
     }
 
@@ -268,7 +268,7 @@
             statement,
             bullets,
             quote,
-            restart,
+            restart
         );
         document.title = "Justin Abear's Jesting Axolotl | ITIS3135 | Introduction Form";
         updateProfileFooter(profileLinks);
