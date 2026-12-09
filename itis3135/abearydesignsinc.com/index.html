@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Abeary Designs Inc creates playful bear-inspired web design and visual identities.">
+    <title>Abeary Designs Inc | Home</title>
+    <link rel="icon" href="images/abeary-designs-logo.png" type="image/png">
+    <style>
+        :root {
+            color-scheme: dark;
+            --forest: #0D1F22;
+            --pine: #264027;
+            --moss: #3C5233;
+            --olive: #6F732F;
+            --honey: #B38A58;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            max-width: 68rem;
+            min-height: 100vh;
+            margin: 0 auto;
+            padding: 0 1rem;
+            color: var(--honey);
+            background: var(--forest);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.7;
+        }
+
+        header,
+        main,
+        footer {
+            margin: 1.5rem auto;
+            padding: clamp(1.25rem, 4vw, 2.5rem);
+        }
+
+        header {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            align-items: center;
+            gap: 0.75rem 1.5rem;
+            background: var(--forest);
+            border-bottom: 0.4rem solid var(--olive);
+        }
+
+        header img {
+            width: min(7rem, 22vw);
+            height: auto;
+            background: var(--moss);
+            border-radius: 50%;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.2;
+        }
+
+        header h1 {
+            margin: 0;
+            color: var(--honey);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+        }
+
+        header p {
+            grid-column: 1 / -1;
+            margin: 0;
+            color: var(--honey);
+            text-align: center;
+        }
+
+        main {
+            color: var(--forest);
+            background: var(--honey);
+            border: 0.2rem solid var(--moss);
+        }
+
+        main h2 {
+            margin-top: 0;
+            color: var(--forest);
+            text-align: center;
+        }
+
+        main h3 {
+            color: var(--pine);
+        }
+
+        section {
+            margin-top: 2rem;
+            padding-top: 0.5rem;
+            border-top: 0.2rem solid var(--olive);
+        }
+
+        ul {
+            padding-left: 1.8rem;
+            list-style-type: square;
+        }
+
+        li::marker {
+            color: var(--moss);
+        }
+
+        address {
+            font-style: normal;
+        }
+
+        footer {
+            color: var(--honey);
+            background: var(--forest);
+            border-top: 0.4rem solid var(--olive);
+            text-align: center;
+        }
+
+        footer p {
+            margin: 0.4rem 0;
+        }
+
+        footer a {
+            color: var(--honey);
+            text-underline-offset: 0.2em;
+        }
+
+        footer a:hover,
+        footer a:focus-visible {
+            color: var(--honey);
+            text-decoration-thickness: 0.16em;
+        }
+
+        @media (max-width: 38rem) {
+            header {
+                grid-template-columns: 1fr;
+                justify-items: center;
+                text-align: center;
+            }
+
+            header p {
+                grid-column: 1;
+            }
+        }
+    </style>
+    <script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <header>
+        <img src="images/abeary-designs-logo.png" alt="A stylized bear waving">
+        <h1>Abeary Designs Inc</h1>
+        <p><em>Bear-inspired web design and visual identities, crafted with a paw-sitive touch.</em></p>
+    </header>
+    <main>
+        <h2>Home</h2>
+        <p>Abeary Designs Inc is a hypothetical design studio that creates bear-related web experiences, playful visual identities, and welcoming digital spaces for people who love the outdoors.</p>
+        <section>
+            <h3>Bear-illiant Work</h3>
+            <ul>
+                <li>Won the 2025 Golden Paw Award for a bear-inspired brand identity.</li>
+                <li>Created a responsive den-themed portfolio concept for an independent artist.</li>
+                <li>Designed a collection of bear, forest, and honeycomb illustrations for a nature project.</li>
+                <li>Built accessible page layouts with clear headings, readable contrast, and keyboard-friendly navigation.</li>
+                <li>Developed a playful set of mock product cards for an imaginary camping shop.</li>
+            </ul>
+        </section>
+        <section>
+            <h3>How We Can Help</h3>
+            <p>We can help a client plan a site, shape its visual identity, and build responsive pages that feel as welcoming as a warm den. From first sketches to the final polish, we make the process easy to bear.</p>
+        </section>
+        <section>
+            <h3>Contact the Den</h3>
+            <address>
+                <p><strong>Phone:</strong> (704) 555-0142 — the bear line; please bear with us.</p>
+                <p><strong>Email:</strong> bearwithus@abearydesignsinc.example</p>
+                <p><strong>Address:</strong> 1 Bear Necessities Way, Honeycomb Hollow, NC 00000</p>
+            </address>
+        </section>
+    </main>
+    <footer>
+        <p>Page created by Abeary Designs Inc</p>
+        <p><a href="https://validator.w3.org/check?uri=referer" target="_blank" rel="noopener noreferrer">HTML Validator</a> | <a href="https://jigsaw.w3.org/css-validator/check/referer" target="_blank" rel="noopener noreferrer">CSS Validator</a></p>
+    </footer>
+    <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
+</body>
+</html>
