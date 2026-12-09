@@ -7,6 +7,11 @@
         return;
     }
 
+    const generatedOutput = main.querySelector("[data-generated-output]");
+    if (!(generatedOutput instanceof HTMLElement)) {
+        throw new Error("The generated output container is missing.");
+    }
+
     const coursesContainer = form.querySelector("[data-courses]");
     const imageInput = form.querySelector("#picture");
     const imagePreview = form.querySelector("[data-image-preview]");
@@ -14,7 +19,7 @@
     const addCourseButton = form.querySelector("[data-add-course]");
     const defaultImage = "images/roghann-justin-abear-profile.jpg";
     const defaultCourses = Array.from(coursesContainer.children, (course) => course.cloneNode(true));
-    let nextCourseNumber = 5;
+    let nextCourseNumber = 4;
     let imageReadPromise = Promise.resolve(defaultImage);
 
     function fieldValue(name) {
@@ -98,9 +103,9 @@
     function collectCourses() {
         return Array.from(coursesContainer.querySelectorAll(".course-entry"), (row) => ({
             department: row.querySelector("[data-course-department]").value.trim(),
-            number: row.querySelector("[data-course-number]").value.trim(),
-            title: row.querySelector("[data-course-title]").value.trim(),
-            reason: row.querySelector("[data-course-reason]").value.trim()
+            courseNumber: row.querySelector("[data-course-number]").value.trim(),
+            courseTitle: row.querySelector("[data-course-title]").value.trim(),
+            reasonForTaking: row.querySelector("[data-course-reason]").value.trim()
         }));
     }
 
@@ -111,22 +116,25 @@
         }));
     }
 
+    function safeHttpUrl(value) {
+        let url;
+        try {
+            url = new URL(value);
+        } catch (error) {
+            if (error instanceof TypeError) {
+                return null;
+            }
+            throw error;
+        }
+        return url.protocol === "http:" || url.protocol === "https:" ? url.href : null;
+    }
+
     function validateProfileLinks() {
         for (let index = 1; index <= 6; index += 1) {
             const input = form.elements.namedItem(`linkUrl${index}`);
             input.setCustomValidity("");
-            let url;
-            try {
-                url = new URL(input.value);
-            } catch (error) {
-                if (error instanceof TypeError) {
-                    input.setCustomValidity("Enter a valid http or https URL.");
-                    return false;
-                }
-                throw error;
-            }
-            if (url.protocol !== "http:" && url.protocol !== "https:") {
-                input.setCustomValidity("Profile links must use http or https.");
+            if (!safeHttpUrl(input.value)) {
+                input.setCustomValidity("Enter a valid http or https URL.");
                 return false;
             }
         }
@@ -149,80 +157,133 @@
         return valid;
     }
 
-    function updateProfileFooter(links) {
-        const paragraph = document.querySelector('footer nav[aria-label="My web profiles"] p');
-        if (!paragraph) {
-            return;
-        }
-
-        paragraph.replaceChildren();
+    function createProfileNavigation(links) {
+        const navigation = document.createElement("nav");
+        navigation.setAttribute("aria-label", "My web profiles");
+        const paragraph = document.createElement("p");
         links.forEach((link, index) => {
             if (index > 0) {
                 paragraph.append(" | ");
             }
-            const anchor = document.createElement("a");
-            anchor.href = link.url;
-            anchor.target = "_blank";
-            anchor.rel = "noopener noreferrer";
-            anchor.textContent = link.label;
-            paragraph.append(anchor);
+            const safeUrl = safeHttpUrl(link.url);
+            if (safeUrl) {
+                const anchor = document.createElement("a");
+                anchor.href = safeUrl;
+                anchor.target = "_blank";
+                anchor.rel = "noopener noreferrer";
+                anchor.textContent = link.label;
+                paragraph.append(anchor);
+            } else {
+                const text = document.createElement("span");
+                text.textContent = link.url ? `${link.label} (${link.url})` : link.label;
+                paragraph.append(text);
+            }
         });
+        navigation.append(paragraph);
+        return navigation;
     }
 
-    function renderIntroduction(imageSource) {
-        const firstName = fieldValue("firstName");
-        const middleName = fieldValue("middleName");
-        const nickname = fieldValue("nickname");
-        const lastName = fieldValue("lastName");
-        const preferredName = nickname || firstName;
-        const fullName = [firstName, middleName, lastName].filter(Boolean).join(" ");
-        const courses = collectCourses();
-        const profileLinks = collectProfileLinks();
+    function updateProfileFooter(links) {
+        const navigation = document.querySelector('footer nav[aria-label="My web profiles"]');
+        if (navigation) {
+            navigation.replaceWith(createProfileNavigation(links));
+        }
+    }
+
+    function createProfileFooter(links) {
+        const footer = document.createElement("footer");
+        footer.append(createProfileNavigation(links));
+        return footer;
+    }
+
+    function collectFormData(imageSource) {
+        return {
+            firstName: fieldValue("firstName"),
+            middleName: fieldValue("middleName"),
+            nickname: fieldValue("nickname"),
+            lastName: fieldValue("lastName"),
+            acknowledgment: fieldValue("acknowledgment"),
+            acknowledgmentDate: fieldValue("acknowledgmentDate"),
+            prettyNameDivider: fieldValue("divider"),
+            adjectives: fieldValue("adjective"),
+            animal: fieldValue("animal"),
+            img: imageSource,
+            pictureAlt: fieldValue("pictureAlt"),
+            caption: fieldValue("pictureCaption"),
+            personalInfo: {
+                statement: fieldValue("personalStatement"),
+                personalBackground: fieldValue("personalBackground"),
+                professionalBackground: fieldValue("professionalBackground"),
+                academicBackground: fieldValue("academicBackground"),
+                primaryWorkComputer: fieldValue("primaryWorkComputer"),
+                primaryWorkLocation: fieldValue("primaryWorkLocation"),
+                alternateComputerLocation: fieldValue("alternateComputerLocation")
+            },
+            courses: collectCourses(),
+            quote: fieldValue("quote"),
+            quoteAuthor: fieldValue("quoteAuthor"),
+            funnyItem: fieldValue("funnyItem"),
+            somethingToShare: fieldValue("somethingToShare"),
+            footerLinks: collectProfileLinks()
+        };
+    }
+
+    function formatAcknowledgmentDate(value) {
+        const dateParts = value.split("-");
+        if (dateParts.length !== 3) {
+            return value;
+        }
+        return `${Number(dateParts[1])}/${Number(dateParts[2])}/${dateParts[0]}`;
+    }
+
+    function createIntroductionMain(data, headingText) {
+        const result = document.createElement("main");
         const heading = document.createElement("h2");
-        heading.textContent = "Introduction Form";
+        heading.textContent = headingText;
 
         const acknowledgment = document.createElement("p");
-        const dateParts = fieldValue("acknowledgmentDate").split("-");
-        const dateText = `${Number(dateParts[1])}/${Number(dateParts[2])}/${dateParts[0].slice(-2)}`;
-        const initials = `${preferredName.charAt(0)}${lastName.charAt(0)}`.toUpperCase();
-        acknowledgment.textContent = `${fieldValue("acknowledgment")} - ${initials} ${dateText}`;
+        const preferredName = data.nickname || data.firstName;
+        const initials = `${preferredName.charAt(0)}${data.lastName.charAt(0)}`.toUpperCase();
+        const dateText = formatAcknowledgmentDate(data.acknowledgmentDate);
+        acknowledgment.textContent = `${data.acknowledgment} - ${initials} ${dateText}`;
 
         const nameHeading = document.createElement("h3");
-        nameHeading.textContent = fullName;
+        const givenNames = [data.firstName, data.middleName].filter(Boolean).join(" ");
+        nameHeading.textContent = [data.lastName, givenNames].filter(Boolean).join(", ");
         const mascotHeading = document.createElement("h6");
-        mascotHeading.textContent = `${preferredName} ${lastName} ${fieldValue("divider")} ${fieldValue("adjective")} ${fieldValue("animal")}`;
+        mascotHeading.textContent = `${preferredName} ${data.lastName} ${data.prettyNameDivider} ${data.adjectives} ${data.animal}`;
 
         const figure = document.createElement("figure");
         const image = document.createElement("img");
-        image.src = imageSource;
-        image.alt = fieldValue("pictureAlt");
-        if (imageSource === defaultImage) {
+        image.src = data.img;
+        image.alt = data.pictureAlt;
+        if (data.img === defaultImage) {
             image.width = 350;
             image.height = 640;
         }
         const caption = document.createElement("figcaption");
-        caption.textContent = fieldValue("pictureCaption");
+        caption.textContent = data.caption;
         figure.append(image, caption);
 
         const statement = document.createElement("p");
-        statement.textContent = fieldValue("personalStatement");
+        statement.textContent = data.personalInfo.statement;
         const bullets = document.createElement("ul");
-        createBullet(bullets, "Personal Background", fieldValue("personalBackground"));
-        createBullet(bullets, "Professional Background", fieldValue("professionalBackground"));
-        createBullet(bullets, "Academic Background", fieldValue("academicBackground"));
-        createBullet(bullets, "Primary Work Computer", fieldValue("primaryWorkComputer"));
-        createBullet(bullets, "Primary Work Location", fieldValue("primaryWorkLocation"));
-        createBullet(bullets, "Alternate Computer & Location", fieldValue("alternateComputerLocation"));
+        createBullet(bullets, "Personal Background", data.personalInfo.personalBackground);
+        createBullet(bullets, "Professional Background", data.personalInfo.professionalBackground);
+        createBullet(bullets, "Academic Background", data.personalInfo.academicBackground);
+        createBullet(bullets, "Primary Work Computer", data.personalInfo.primaryWorkComputer);
+        createBullet(bullets, "Primary Work Location", data.personalInfo.primaryWorkLocation);
+        createBullet(bullets, "Alternate Computer & Location", data.personalInfo.alternateComputerLocation);
 
         const courseItem = document.createElement("li");
         const courseLabel = document.createElement("strong");
         courseLabel.textContent = "Courses I’m Taking, & Why:";
         courseItem.append(courseLabel);
         const courseList = document.createElement("ol");
-        courses.forEach((course) => {
+        data.courses.forEach((course) => {
             const item = document.createElement("li");
-            const courseName = `${course.department} ${course.number} - ${course.title}`;
-            if (course.department.toUpperCase() === "ITIS" && course.number === "3135") {
+            const courseName = `${course.department} ${course.courseNumber} - ${course.courseTitle}`;
+            if (course.department.toUpperCase() === "ITIS" && course.courseNumber === "3135") {
                 const link = document.createElement("a");
                 link.href = "contract.html";
                 link.textContent = courseName;
@@ -230,49 +291,146 @@
             } else {
                 item.append(courseName);
             }
-            item.append(`: ${course.reason}`);
+            item.append(`: ${course.reasonForTaking}`);
             courseList.append(item);
         });
         courseItem.append(courseList);
         bullets.append(courseItem);
 
-        const funnyItem = fieldValue("funnyItem");
-        if (funnyItem) {
-            createBullet(bullets, "Interesting Thing to Remember", funnyItem);
+        if (data.funnyItem) {
+            createBullet(bullets, "Interesting Thing to Remember", data.funnyItem);
         }
-        const somethingToShare = fieldValue("somethingToShare");
-        if (somethingToShare) {
-            createBullet(bullets, "Something I Would Like to Share", somethingToShare);
+        if (data.somethingToShare) {
+            createBullet(bullets, "Something I Would Like to Share", data.somethingToShare);
         }
 
         const quote = document.createElement("blockquote");
         const quoteText = document.createElement("p");
-        quoteText.textContent = fieldValue("quote");
+        quoteText.textContent = data.quote;
         const quoteAuthor = document.createElement("cite");
-        quoteAuthor.textContent = `~ ${fieldValue("quoteAuthor")}`;
+        quoteAuthor.textContent = `~ ${data.quoteAuthor}`;
         quote.append(quoteText, quoteAuthor);
 
+        result.append(heading, acknowledgment, nameHeading, mascotHeading, figure, statement, bullets, quote);
+        return result;
+    }
+
+    function renderIntroduction(data) {
+        const result = createIntroductionMain(data, "Introduction Form");
         const restart = document.createElement("p");
         restart.className = "form-actions";
         const restartLink = document.createElement("a");
         restartLink.href = "introduction_form.html";
         restartLink.textContent = "Reset the form and start again";
         restart.append(restartLink);
-
-        main.replaceChildren(
-            heading,
-            acknowledgment,
-            nameHeading,
-            mascotHeading,
-            figure,
-            statement,
-            bullets,
-            quote,
-            restart
-        );
+        result.append(restart);
+        main.replaceChildren(...Array.from(result.childNodes));
         document.title = "Justin Abear's Jesting Axolotl | ITIS3135 | Introduction Form";
-        updateProfileFooter(profileLinks);
+        updateProfileFooter(data.footerLinks);
     }
+
+    function generateHtml(data) {
+        const generatedMain = createIntroductionMain(data, "Introduction");
+        const generatedFooter = createProfileFooter(data.footerLinks);
+        const title = document.createElement("title");
+        title.textContent = `${data.lastName}, ${data.firstName} | Introduction`;
+        const markup = [generatedMain.outerHTML, generatedFooter.outerHTML].join("\n").replace(/></g, ">\n<");
+        return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  ${title.outerHTML}
+  <link rel="stylesheet" href="styles/default.css">
+</head>
+<body>
+${markup}
+</body>
+</html>`;
+    }
+
+    function escapeXml(value) {
+        return String(value)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&apos;");
+    }
+
+    function serializeXmlNode(name, value, depth) {
+        const indent = "  ".repeat(depth);
+        if (Array.isArray(value)) {
+            const itemName = name === "courses" ? "course" : "link";
+            const items = value.map((item) => serializeXmlNode(itemName, item, depth + 1)).join("\n");
+            return `${indent}<${name}>\n${items}\n${indent}</${name}>`;
+        }
+        if (value !== null && typeof value === "object") {
+            const children = Object.entries(value)
+                .map(([key, child]) => serializeXmlNode(key, child, depth + 1))
+                .join("\n");
+            return `${indent}<${name}>\n${children}\n${indent}</${name}>`;
+        }
+        return `${indent}<${name}>${escapeXml(value)}</${name}>`;
+    }
+
+    function generateXml(data) {
+        const elements = Object.entries(data)
+            .map(([key, value]) => serializeXmlNode(key, value, 1))
+            .join("\n");
+        return `<?xml version="1.0" encoding="UTF-8"?>\n<introduction>\n${elements}\n</introduction>`;
+    }
+
+    function updateGeneratedOutput(format, value) {
+        const outputId = `generated-${format}-output`;
+        let textarea = generatedOutput.querySelector(`#${outputId}`);
+        if (!textarea) {
+            const wrapper = document.createElement("div");
+            wrapper.className = "generated-output-item";
+            wrapper.dataset.generatedFormat = format;
+            const label = document.createElement("label");
+            label.htmlFor = outputId;
+            label.textContent = `Generated ${format.toUpperCase()}`;
+            textarea = document.createElement("textarea");
+            textarea.id = outputId;
+            textarea.rows = 20;
+            textarea.readOnly = true;
+            textarea.spellcheck = false;
+            wrapper.append(label, textarea);
+
+            const order = ["html", "json", "xml"];
+            const position = order.indexOf(format);
+            const nextOutput = Array.from(generatedOutput.children).find((child) =>
+                order.indexOf(child.dataset.generatedFormat) > position
+            );
+            generatedOutput.insertBefore(wrapper, nextOutput || null);
+        }
+        textarea.value = value;
+        generatedOutput.hidden = false;
+    }
+
+    form.querySelectorAll("[data-generate-format]").forEach((button) => {
+        button.addEventListener("click", async () => {
+            const imageSource = await imageReadPromise;
+            if (!imageSource) {
+                imageInput.reportValidity();
+                return;
+            }
+            const data = collectFormData(imageSource);
+            const format = button.dataset.generateFormat;
+            let output;
+            if (format === "html") {
+                output = generateHtml(data);
+            } else if (format === "json") {
+                output = JSON.stringify(data, null, 2);
+            } else if (format === "xml") {
+                output = generateXml(data);
+            } else {
+                throw new Error(`Unsupported output format: ${format}`);
+            }
+            updateGeneratedOutput(format, output);
+        });
+    });
 
     addCourseButton.addEventListener("click", () => {
         coursesContainer.append(createCourseRow());
@@ -326,19 +484,23 @@
             control.value = "";
             control.setCustomValidity("");
         });
+        generatedOutput.replaceChildren();
+        generatedOutput.hidden = true;
         imageReadPromise = Promise.resolve(defaultImage);
         imagePreview.src = defaultImage;
     });
 
     form.addEventListener("reset", () => {
         form.querySelectorAll("input, textarea").forEach((control) => control.setCustomValidity(""));
+        generatedOutput.replaceChildren();
+        generatedOutput.hidden = true;
         imageReadPromise = Promise.resolve(defaultImage);
         window.setTimeout(() => {
             coursesContainer.replaceChildren(...defaultCourses.map((course) => course.cloneNode(true)));
             updateCourseLegends();
             imageInput.value = "";
             imagePreview.src = defaultImage;
-            nextCourseNumber = 5;
+            nextCourseNumber = 4;
         }, 0);
     });
 
@@ -355,6 +517,6 @@
         if (!imageSource || !form.reportValidity()) {
             return;
         }
-        renderIntroduction(imageSource);
+        renderIntroduction(collectFormData(imageSource));
     });
 })();

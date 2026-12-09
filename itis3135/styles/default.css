@@ -410,6 +410,31 @@ form button:focus-visible {
     margin: 1.5rem 0;
 }
 
+.generated-output-item {
+    margin-top: 1.5rem;
+}
+
+.generated-output-item label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 700;
+}
+
+.generated-output-item textarea {
+    display: block;
+    width: 100%;
+    min-height: 22rem;
+    padding: 0.6rem;
+    color: var(--ink);
+    /* White output fields keep generated code readable against the cream panels. */
+    background: #fff;
+    border: 1px solid var(--muted);
+    border-radius: 0.2rem;
+    font: 0.9rem/1.45 Consolas, "Courier New", monospace;
+    resize: vertical;
+}
+
 .form-image-preview {
     max-width: 12rem;
     height: auto;
@@ -423,6 +448,10 @@ a {
 
 a:visited {
     color: var(--accent-dark);
+}
+
+.form-actions a:visited {
+    color: var(--panel);
 }
 
 a:hover,
