@@ -1,0 +1,73 @@
+{
+  "firstName": "Justin",
+  "middleName": "",
+  "nickname": "",
+  "lastName": "Abear",
+  "acknowledgment": "I understand that this is a public document, and I won’t put anything here I wouldn’t want anyone to see",
+  "acknowledgmentDate": "2026-08-24",
+  "prettyNameDivider": "~",
+  "adjectives": "Jesting",
+  "animal": "Axolotl",
+  "img": "images/roghann-justin-abear-profile.jpg",
+  "pictureAlt": "Justin Abear at his sister’s wedding",
+  "caption": "At my sister’s wedding",
+  "personalInfo": {
+    "statement": "I am a senior studying Computer Science with a concentration in Software Engineering(and Web/Mobile development). One day, I may try my hand at making my own personal website using the knowledge I learned from this class. I am excited to learn more about web development in this class this semester, and I am excited to work with everyone in this class.",
+    "personalBackground": "I was born in Davao City and moved to the US when I was five years old.",
+    "professionalBackground": "Some freelance work. Did part-time work during my freshman year.",
+    "academicBackground": "Major in Computer Science. Concentration in Software Engineering and Web Development.",
+    "primaryWorkComputer": "I use a Lenovo laptop with Windows 11 OS",
+    "primaryWorkLocation": "Apartment/Campus",
+    "alternateComputerLocation": "Mac at the Campus Library and apartment clubhouse."
+  },
+  "courses": [
+    {
+      "department": "ITIS",
+      "courseNumber": "3130",
+      "courseTitle": "Human-Centered Computing",
+      "reasonForTaking": "Seemed very interesting and required for my degree."
+    },
+    {
+      "department": "ITCS",
+      "courseNumber": "3112",
+      "courseTitle": "Design & Imp Object-oriented Systems",
+      "reasonForTaking": "Required course."
+    },
+    {
+      "department": "ITIS",
+      "courseNumber": "4350",
+      "courseTitle": "Design Prototyping",
+      "reasonForTaking": "Prototyping is important. Also required for my degree."
+    }
+  ],
+  "quote": "“There is nothing more permanent than a temporary solution.”",
+  "quoteAuthor": "Mr. Placeholder",
+  "funnyItem": "I was born and raised in the Philippines. Specifically Mindanao in Davao City.",
+  "somethingToShare": "",
+  "footerLinks": [
+    {
+      "label": "CLT Web",
+      "url": "https://webpages.charlotte.edu/rabear/"
+    },
+    {
+      "label": "GitHub.io",
+      "url": "https://rdjustinabear.github.io/"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/rdjustinabear"
+    },
+    {
+      "label": "freeCodeCamp",
+      "url": "https://www.freecodecamp.org/justinabear"
+    },
+    {
+      "label": "Codecademy",
+      "url": "https://www.codecademy.com/profiles/JustinAbear"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/rjabear/"
+    }
+  ]
+}
