@@ -13,76 +13,78 @@
     <!-- The div include targets load shared components; the course div groups rows, while classes and IDs support styling, labels, and JavaScript. -->
     <div data-include="components/header.html"></div>
     <main>
-        <h2>Introduction Form</h2>
-        <h3>Please Submit the Form Below.</h3>
+        <!-- The page-title class gives the main page heading consistent presentation. -->
+        <h2 class="page-title">Introduction Form</h2>
+        <!-- The section-title class styles this form section heading. -->
+        <h3 class="section-title">Please Submit the Form Below.</h3>
         <form id="introduction-form">
             <fieldset>
                 <legend>Your Name and Mascot</legend>
-                <label for="first-name">First Name
+                <label>First Name
                     <input id="first-name" name="firstName" type="text" value="Justin" placeholder="Enter your first name" required>
                 </label>
-                <label for="middle-name">Middle Name or Initial (optional)
+                <label>Middle Name or Initial (optional)
                     <input id="middle-name" name="middleName" type="text" value="" placeholder="Enter your middle name or initial">
                 </label>
-                <label for="nickname">Nickname or Preferred Name (optional)
+                <label>Nickname or Preferred Name (optional)
                     <input id="nickname" name="nickname" type="text" value="" placeholder="Enter a preferred name">
                 </label>
-                <label for="last-name">Last Name
+                <label>Last Name
                     <input id="last-name" name="lastName" type="text" value="Abear" placeholder="Enter your last name" required>
                 </label>
-                <label for="acknowledgment">Acknowledgment Statement
+                <label>Acknowledgment Statement
                     <textarea id="acknowledgment" name="acknowledgment" placeholder="Enter your public-page acknowledgment" required>I understand that this is a public document, and I won’t put anything here I wouldn’t want anyone to see</textarea>
                 </label>
-                <label for="acknowledgment-date">Acknowledgment Date
+                <label>Acknowledgment Date
                     <input id="acknowledgment-date" name="acknowledgmentDate" type="date" value="2026-08-24" required>
                 </label>
-                <label for="mascot-adjective">Mascot Adjective
+                <label>Mascot Adjective
                     <input id="mascot-adjective" name="adjective" type="text" value="Jesting" placeholder="Enter an adjective" required>
                 </label>
-                <label for="mascot-animal">Mascot Animal
+                <label>Mascot Animal
                     <input id="mascot-animal" name="animal" type="text" value="Axolotl" placeholder="Enter an animal" required>
                 </label>
-                <label for="name-divider">Name Divider
+                <label>Name Divider
                     <input id="name-divider" name="divider" type="text" value="~" placeholder="Enter a divider such as ~ or |" required>
                 </label>
             </fieldset>
 
             <fieldset>
                 <legend>Picture and Personal Statement</legend>
-                <label for="picture">Picture (optional upload)
+                <label>Picture (optional upload)
                     <input id="picture" name="picture" type="file" accept="image/*" aria-describedby="picture-help">
                 </label>
                 <p id="picture-help">If you do not choose a file, your current introduction photo will be used.</p>
                 <img class="form-image-preview" src="images/roghann-justin-abear-profile.jpg" alt="Preview of the current introduction photo" width="350" height="640" data-image-preview>
-                <label for="picture-alt">Picture Alt Text
+                <label>Picture Alt Text
                     <input id="picture-alt" name="pictureAlt" type="text" value="Justin Abear at his sister’s wedding" placeholder="Describe the picture for screen readers" required>
                 </label>
-                <label for="picture-caption">Picture Caption
+                <label>Picture Caption
                     <input id="picture-caption" name="pictureCaption" type="text" value="At my sister’s wedding" placeholder="Enter a caption for your picture" required>
                 </label>
-                <label for="personal-statement">Personal Statement
+                <label>Personal Statement
                     <textarea id="personal-statement" name="personalStatement" placeholder="Write a brief personal statement" required>I am a senior studying Computer Science with a concentration in Software Engineering(and Web/Mobile development). One day, I may try my hand at making my own personal website using the knowledge I learned from this class. I am excited to learn more about web development in this class this semester, and I am excited to work with everyone in this class.</textarea>
                 </label>
             </fieldset>
 
             <fieldset>
                 <legend>Personal and Academic Background</legend>
-                <label for="personal-background">Personal Background
+                <label>Personal Background
                     <textarea id="personal-background" name="personalBackground" placeholder="Describe your personal background" required>I was born in Davao City and moved to the US when I was five years old.</textarea>
                 </label>
-                <label for="professional-background">Professional Background
+                <label>Professional Background
                     <textarea id="professional-background" name="professionalBackground" placeholder="Describe your professional background" required>Some freelance work. Did part-time work during my freshman year.</textarea>
                 </label>
-                <label for="academic-background">Academic Background
+                <label>Academic Background
                     <textarea id="academic-background" name="academicBackground" placeholder="Describe your academic background" required>Major in Computer Science. Concentration in Software Engineering and Web Development.</textarea>
                 </label>
-                <label for="primary-work-computer">Primary Work Computer
+                <label>Primary Work Computer
                     <textarea id="primary-work-computer" name="primaryWorkComputer" placeholder="Describe your primary work computer" required>I use a Lenovo laptop with Windows 11 OS</textarea>
                 </label>
-                <label for="primary-work-location">Primary Work Location
+                <label>Primary Work Location
                     <textarea id="primary-work-location" name="primaryWorkLocation" placeholder="Describe your primary work location" required>Apartment/Campus</textarea>
                 </label>
-                <label for="alternate-computer-location">Alternate Computer and Location
+                <label>Alternate Computer and Location
                     <textarea id="alternate-computer-location" name="alternateComputerLocation" placeholder="Describe an alternate computer and location" required>Mac at the Campus Library and apartment clubhouse.</textarea>
                 </label>
             </fieldset>
@@ -92,49 +94,49 @@
                 <div data-courses>
                     <fieldset class="course-entry">
                         <legend data-course-legend>Course 1</legend>
-                        <label for="course-1-department">Department
-                            <input id="course-1-department" name="courseDepartment" data-course-department type="text" value="ITIS" placeholder="e.g., ITIS" required>
+                        <label>Department
+                            <input id="course-1-department" data-course-department type="text" value="ITIS" placeholder="e.g., ITIS" required>
                         </label>
-                        <label for="course-1-number">Course Number
-                            <input id="course-1-number" name="courseNumber" data-course-number type="text" value="3130" placeholder="e.g., 3130" required>
+                        <label>Course Number
+                            <input id="course-1-number" data-course-number type="text" value="3130" placeholder="e.g., 3130" required>
                         </label>
-                        <label for="course-1-title">Course Name
-                            <input id="course-1-title" name="courseTitle" data-course-title type="text" value="Human-Centered Computing" placeholder="Enter the course name" required>
+                        <label>Course Name
+                            <input id="course-1-title" data-course-title type="text" value="Human-Centered Computing" placeholder="Enter the course name" required>
                         </label>
-                        <label for="course-1-reason">Reason for Taking It
-                            <textarea id="course-1-reason" name="courseReason" data-course-reason placeholder="Explain why you are taking this course" required>Seemed very interesting and required for my degree.</textarea>
+                        <label>Reason for Taking It
+                            <textarea id="course-1-reason" data-course-reason placeholder="Explain why you are taking this course" required>Seemed very interesting and required for my degree.</textarea>
                         </label>
                         <button type="button" data-remove-course>Remove course</button>
                     </fieldset>
                     <fieldset class="course-entry">
                         <legend data-course-legend>Course 2</legend>
-                        <label for="course-2-department">Department
-                            <input id="course-2-department" name="courseDepartment" data-course-department type="text" value="ITCS" placeholder="e.g., ITIS" required>
+                        <label>Department
+                            <input id="course-2-department" data-course-department type="text" value="ITCS" placeholder="e.g., ITIS" required>
                         </label>
-                        <label for="course-2-number">Course Number
-                            <input id="course-2-number" name="courseNumber" data-course-number type="text" value="3112" placeholder="e.g., 3130" required>
+                        <label>Course Number
+                            <input id="course-2-number" data-course-number type="text" value="3112" placeholder="e.g., 3130" required>
                         </label>
-                        <label for="course-2-title">Course Name
-                            <input id="course-2-title" name="courseTitle" data-course-title type="text" value="Design &amp; Imp Object-oriented Systems" placeholder="Enter the course name" required>
+                        <label>Course Name
+                            <input id="course-2-title" data-course-title type="text" value="Design &amp; Imp Object-oriented Systems" placeholder="Enter the course name" required>
                         </label>
-                        <label for="course-2-reason">Reason for Taking It
-                            <textarea id="course-2-reason" name="courseReason" data-course-reason placeholder="Explain why you are taking this course" required>Required course.</textarea>
+                        <label>Reason for Taking It
+                            <textarea id="course-2-reason" data-course-reason placeholder="Explain why you are taking this course" required>Required course.</textarea>
                         </label>
                         <button type="button" data-remove-course>Remove course</button>
                     </fieldset>
                     <fieldset class="course-entry">
                         <legend data-course-legend>Course 3</legend>
-                        <label for="course-3-department">Department
-                            <input id="course-3-department" name="courseDepartment" data-course-department type="text" value="ITIS" placeholder="e.g., ITIS" required>
+                        <label>Department
+                            <input id="course-3-department" data-course-department type="text" value="ITIS" placeholder="e.g., ITIS" required>
                         </label>
-                        <label for="course-3-number">Course Number
-                            <input id="course-3-number" name="courseNumber" data-course-number type="text" value="4350" placeholder="e.g., 4350" required>
+                        <label>Course Number
+                            <input id="course-3-number" data-course-number type="text" value="4350" placeholder="e.g., 4350" required>
                         </label>
-                        <label for="course-3-title">Course Name
-                            <input id="course-3-title" name="courseTitle" data-course-title type="text" value="Design Prototyping" placeholder="Enter the course name" required>
+                        <label>Course Name
+                            <input id="course-3-title" data-course-title type="text" value="Design Prototyping" placeholder="Enter the course name" required>
                         </label>
-                        <label for="course-3-reason">Reason for Taking It
-                            <textarea id="course-3-reason" name="courseReason" data-course-reason placeholder="Explain why you are taking this course" required>Prototyping is important. Also required for my degree.</textarea>
+                        <label>Reason for Taking It
+                            <textarea id="course-3-reason" data-course-reason placeholder="Explain why you are taking this course" required>Prototyping is important. Also required for my degree.</textarea>
                         </label>
                         <button type="button" data-remove-course>Remove course</button>
                     </fieldset>
@@ -144,56 +146,56 @@
 
             <fieldset>
                 <legend>Quote and Optional Details</legend>
-                <label for="quote">Quote
+                <label>Quote
                     <textarea id="quote" name="quote" placeholder="Enter a quote" required>“There is nothing more permanent than a temporary solution.”</textarea>
                 </label>
-                <label for="quote-author">Quote Author
+                <label>Quote Author
                     <input id="quote-author" name="quoteAuthor" type="text" value="Mr. Placeholder" placeholder="Enter the quote author" required>
                 </label>
-                <label for="funny-item">Interesting Thing to Remember (optional)
+                <label>Interesting Thing to Remember (optional)
                     <textarea id="funny-item" name="funnyItem" placeholder="Add an interesting or funny detail">I was born and raised in the Philippines. Specifically Mindanao in Davao City.</textarea>
                 </label>
-                <label for="something-to-share">Something I Would Like to Share (optional)
+                <label>Something I Would Like to Share (optional)
                     <textarea id="something-to-share" name="somethingToShare" placeholder="Share anything else you would like visitors to know"></textarea>
                 </label>
             </fieldset>
 
             <fieldset>
                 <legend>Profile Links</legend>
-                <label for="link-label-1">Link 1 Label
+                <label>Link 1 Label
                     <input id="link-label-1" name="linkLabel1" type="text" value="CLT Web" placeholder="Enter a link label" required>
                 </label>
-                <label for="link-url-1">Link 1 URL
+                <label>Link 1 URL
                     <input id="link-url-1" name="linkUrl1" type="url" value="https://webpages.charlotte.edu/rabear/" placeholder="https://example.com" required>
                 </label>
-                <label for="link-label-2">Link 2 Label
+                <label>Link 2 Label
                     <input id="link-label-2" name="linkLabel2" type="text" value="GitHub.io" placeholder="Enter a link label" required>
                 </label>
-                <label for="link-url-2">Link 2 URL
+                <label>Link 2 URL
                     <input id="link-url-2" name="linkUrl2" type="url" value="https://rdjustinabear.github.io/" placeholder="https://example.com" required>
                 </label>
-                <label for="link-label-3">Link 3 Label
+                <label>Link 3 Label
                     <input id="link-label-3" name="linkLabel3" type="text" value="GitHub" placeholder="Enter a link label" required>
                 </label>
-                <label for="link-url-3">Link 3 URL
+                <label>Link 3 URL
                     <input id="link-url-3" name="linkUrl3" type="url" value="https://github.com/rdjustinabear" placeholder="https://example.com" required>
                 </label>
-                <label for="link-label-4">Link 4 Label
+                <label>Link 4 Label
                     <input id="link-label-4" name="linkLabel4" type="text" value="freeCodeCamp" placeholder="Enter a link label" required>
                 </label>
-                <label for="link-url-4">Link 4 URL
+                <label>Link 4 URL
                     <input id="link-url-4" name="linkUrl4" type="url" value="https://www.freecodecamp.org/justinabear" placeholder="https://example.com" required>
                 </label>
-                <label for="link-label-5">Link 5 Label
+                <label>Link 5 Label
                     <input id="link-label-5" name="linkLabel5" type="text" value="Codecademy" placeholder="Enter a link label" required>
                 </label>
-                <label for="link-url-5">Link 5 URL
+                <label>Link 5 URL
                     <input id="link-url-5" name="linkUrl5" type="url" value="https://www.codecademy.com/profiles/JustinAbear" placeholder="https://example.com" required>
                 </label>
-                <label for="link-label-6">Link 6 Label
+                <label>Link 6 Label
                     <input id="link-label-6" name="linkLabel6" type="text" value="LinkedIn" placeholder="Enter a link label" required>
                 </label>
-                <label for="link-url-6">Link 6 URL
+                <label>Link 6 URL
                     <input id="link-url-6" name="linkUrl6" type="url" value="https://www.linkedin.com/in/rjabear/" placeholder="https://example.com" required>
                 </label>
             </fieldset>

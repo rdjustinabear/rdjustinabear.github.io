@@ -54,14 +54,14 @@
             border-radius: 50%;
         }
 
-        h1,
-        h2,
-        h3 {
+        .company-title,
+        .page-title,
+        .section-title {
             font-family: Georgia, "Times New Roman", serif;
             line-height: 1.2;
         }
 
-        header h1 {
+        .company-title {
             margin: 0;
             color: var(--honey);
             font-size: clamp(2rem, 5vw, 3.5rem);
@@ -80,13 +80,13 @@
             border: 0.2rem solid var(--moss);
         }
 
-        main h2 {
+        .page-title {
             margin-top: 0;
             color: var(--forest);
             text-align: center;
         }
 
-        main h3 {
+        .section-title {
             color: var(--pine);
         }
 
@@ -148,14 +148,17 @@
 <body>
     <header>
         <img src="images/abeary-designs-logo.png" alt="A stylized bear waving">
-        <h1>Abeary Designs Inc</h1>
+        <!-- The company-title class styles the firm's name. -->
+        <h1 class="company-title">Abeary Designs Inc</h1>
         <p><em>Bear-inspired web design and visual identities, crafted with a paw-sitive touch.</em></p>
     </header>
     <main>
-        <h2>Home</h2>
+        <!-- The page-title class styles the main page heading. -->
+        <h2 class="page-title">Home</h2>
         <p>Abeary Designs Inc is a hypothetical design studio that creates bear-related web experiences, playful visual identities, and welcoming digital spaces for people who love the outdoors.</p>
         <section>
-            <h3>Bear-illiant Work</h3>
+            <!-- The section-title class styles each firm section heading. -->
+            <h3 class="section-title">Bear-illiant Work</h3>
             <ul>
                 <li>Won the 2025 Golden Paw Award for designing the centennial Leaning Bear.</li>
                 <li>Created a responsive den-themed portfolio concept for an independent artist.</li>
@@ -165,11 +168,11 @@
             </ul>
         </section>
         <section>
-            <h3>How We Can Help</h3>
+            <h3 class="section-title">How We Can Help</h3>
             <p>We can help a client plan a site, shape its visual identity, and build responsive pages that feel as welcoming as a warm den. From first sketches to the final polish, we make the process easy to bear.</p>
         </section>
         <section>
-            <h3>Contact the Den</h3>
+            <h3 class="section-title">Contact the Den</h3>
             <address>
                 <p><strong>Phone:</strong> (704) 555-0142 — the bear line; please bear with us.</p>
                 <p><strong>Email:</strong> bearwithus@abearydesignsinc.example</p>

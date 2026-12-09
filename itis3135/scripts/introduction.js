@@ -53,10 +53,8 @@
         const id = `course-${nextCourseNumber}-${fieldName}`;
         const label = document.createElement("label");
         const control = type === "textarea" ? document.createElement("textarea") : document.createElement("input");
-        label.htmlFor = id;
         label.append(`${labelText} `);
         control.id = id;
-        control.name = fieldName;
         control.dataset[fieldName] = "";
         control.placeholder = placeholder;
         control.required = true;

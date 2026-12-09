@@ -40,7 +40,7 @@
 
         header { padding: 2.5rem 0 1.5rem; }
         .eyebrow { margin: 0; color: var(--accent-dark); font-variant: small-caps; letter-spacing: .12em; }
-        header h1 { margin: .2rem 0; color: var(--accent-dark); font-family: "Palatino Linotype", "Book Antiqua", serif; font-size: clamp(2.2rem, 7vw, 4.4rem); line-height: 1.1; }
+        .site-title { margin: .2rem 0; color: var(--accent-dark); font-family: "Palatino Linotype", "Book Antiqua", serif; font-size: clamp(2.2rem, 7vw, 4.4rem); line-height: 1.1; }
         header .intro { max-width: 62ch; margin: .7rem 0 1.25rem; color: var(--muted); }
 
         nav ul {
@@ -86,8 +86,8 @@
         }
 
         section { padding-block: 1.5rem; }
-        section h2 { margin: 0 0 .7rem; color: var(--accent-dark); font-size: clamp(1.8rem, 4vw, 2.6rem); }
-        section h3 { margin-bottom: .3rem; color: var(--accent); }
+        .section-title { margin: 0 0 .7rem; color: var(--accent-dark); font-size: clamp(1.8rem, 4vw, 2.6rem); }
+        .subsection-title { margin-bottom: .3rem; color: var(--accent); }
         section p { max-width: 75ch; }
         .lead { font-size: 1.15rem; }
 
@@ -155,7 +155,8 @@
 <body>
     <header>
         <p class="eyebrow">A fan's field guide · Touhou Project</p>
-        <h1>Scarlet Danmaku</h1>
+        <!-- The site-title class styles the hobby site's name. -->
+        <h1 class="site-title">Scarlet Danmaku</h1>
         <p class="intro">A guide to <i>Embodiment of Scarlet Devil</i> (EoSD), the spell-card spectacle that introduced many players to Gensokyo.</p>
         <nav aria-label="Hobby site sections">
             <ul>
@@ -174,7 +175,8 @@
     <!-- Section IDs route the hobby pages; classes style reusable content and slideshow IDs connect accessible controls. -->
     <main>
         <section id="what" aria-labelledby="what-heading">
-            <h2 id="what-heading">What — A Scarlet-Sky Adventure</h2>
+            <!-- The section-title and subsection-title classes style reusable hobby headings. -->
+            <h2 class="section-title" id="what-heading">What — A Scarlet-Sky Adventure</h2>
             <p class="lead"><i>Embodiment of Scarlet Devil</i> (EoSD) is the sixth Touhou Project game and the first Windows-era entry. In this vertically scrolling bullet-hell adventure, shrine maiden Reimu Hakurei or magician Marisa Kirisame investigates a strange scarlet mist covering Gensokyo. The game comes in four difficulties(Easy, Normal, Hard, Lunatic) with normal being what I personally recommend.</p>
             <p>Touhou Project is created by ZUN, the musician and game developer behind the series. His distinctive music, characters, and world-building helped inspire a large fan community.</p>
             <figure>
@@ -188,7 +190,7 @@
                 <p class="prompt"><em>Cover image supplied in the project assets; it is existing game artwork, not AI-generated.</em></p>
                 <figcaption>The cover of <i>Embodiment of Scarlet Devil</i>.</figcaption>
             </figure>
-            <h3>At a Glance</h3>
+            <h3 class="subsection-title">At a Glance</h3>
             <ul class="fact-list">
                 <li>Genre: vertically scrolling danmaku (bullet hell).</li>
                 <li>Setting: Gensokyo, where humans and supernatural beings coexist. Inspired by East Asian myths and legends.</li>
@@ -197,7 +199,7 @@
         </section>
 
         <section id="who" aria-labelledby="who-heading" hidden>
-            <h2 id="who-heading">Who — About Me + the Characters</h2>
+            <h2 class="section-title" id="who-heading">Who — About Me + the Characters</h2>
             <p>Not much to say about me. I started playing the Touhou Project series around highschool and fell in love with the gameplay and setting. Bullet hells aren't for everyone, but seeing and dodging beautiful patterns onscreen along with the unique setting of the games is why I play them. The rest of this page is dedicated to the characters of <i>Embodiment of Scarlet Devil</i> so check that out.</p>
             <p>Meet the heroines and mansion residents encountered on the way through EoSD. Use the controls to browse the character portraits and short introductions.</p>
             <figure class="character-slide">
@@ -262,7 +264,7 @@
         </section>
 
         <section id="when" aria-labelledby="when-heading" hidden>
-            <h2 id="when-heading">When — A Good Time to Play</h2>
+            <h2 class="section-title" id="when-heading">When — A Good Time to Play</h2>
             <p>EoSD is primarily meant for early windows. However, the community has long since made EoSD available on all Operating Systems and in all languages with the right patch. EoSD can also be played on some consoles and the Nintendo Switch.</p>
             <p>A useful rhythm is to learn one stage at a time: first reach its boss, then study the attack patterns, and finally try to conserve lives and bombs for later stages. A tip from me is to always save bombs until Stage 4</p>
             <figure>
@@ -270,7 +272,7 @@
                 <p class="prompt"><em>Photograph supplied in the project assets; resized for the page and not AI-generated.</em></p>
                 <figcaption>A PC-98-era Touhou game, from before EoSD's Windows release. Touhou can be played on almost any PC and OS.</figcaption>
             </figure>
-            <h3>Practice Schedule</h3>
+            <h3 class="subsection-title">Practice Schedule</h3>
             <ul class="fact-list">
                 <li>Keep trying a stage you struggle on using Stage Select.</li>
                 <li>Practice one difficult section or spell card in focused bursts.</li>
@@ -279,7 +281,7 @@
         </section>
 
         <section id="where" aria-labelledby="where-heading" hidden>
-            <h2 id="where-heading">Where — From the Hakurei Shrine to the Mansion</h2>
+            <h2 class="section-title" id="where-heading">Where — From the Hakurei Shrine to the Mansion</h2>
             <p>The game's journey moves through a stylized Gensokyo: a shrine, forest paths, a lake, and finally the Scarlet Devil Mansion. The scrolling stages turn each location into a backdrop for changing patterns and encounters.</p>
             <p>At home, the best play spot is a comfortable setup with a clear view of the screen and enough room for precise controls. A quiet space also makes it easier to focus on dodging the difficult patterns. And also to enjoy the game's famous soundtrack. Other than that, Touhou Project can sometimes be played in arcades in Japan or at real-life events like Touhou Reitaisai.</p>
             <figure>
@@ -287,7 +289,7 @@
                 <p class="prompt"><em>Map image supplied in the project assets; resized for the page and not AI-generated.</em></p>
                 <figcaption>A map of Gensokyo, the setting for Touhou's supernatural adventures.</figcaption>
             </figure>
-            <h3>Places Along the Route</h3>
+            <h3 class="subsection-title">Places Along the Route</h3>
             <ul class="fact-list">
                 <li>The Hakurei Shrine: Reimu's home and a starting point for incidents.</li>
                 <li>Misty Lake: a broad, open stage watched over by the mansion's gatekeeper.</li>
@@ -296,7 +298,7 @@
         </section>
 
         <section id="how" aria-labelledby="how-heading" hidden>
-            <h2 id="how-heading">How — Read the Danmaku</h2>
+            <h2 class="section-title" id="how-heading">How — Read the Danmaku</h2>
             <p>Keep your eyes on the spaces between bullets instead of tracking a single projectile. Small, deliberate movements help you stay in safe lanes while leaving room to dodge the next wave.</p>
             <p>Learn the basic tools: collect items, build shot power, and use a bomb when danger overwhelms you. EoSD offers different shot types for Reimu and Marisa, so experiment to find a style that feels natural.</p>
             <figure>
@@ -304,7 +306,7 @@
                 <p class="prompt"><em>AI-art prompt: “Illustrate an original abstract bullet-hell pattern as orderly circles and arcs of small colored beads around a clear central lane on warm washi paper; graphic, nonviolent, no text.”</em></p>
                 <figcaption>Danmaku patterns reward patience and a clear path through the gaps.</figcaption>
             </figure>
-            <h3>Beginner's Toolkit</h3>
+            <h3 class="subsection-title">Beginner's Toolkit</h3>
             <ul class="fact-list">
                 <li>Move carefully; you usually need less movement than you think.</li>
                 <li>Watch the player character and nearby gaps, not every bullet at once.</li>
@@ -313,7 +315,7 @@
         </section>
 
         <section id="why" aria-labelledby="why-heading" hidden>
-            <h2 id="why-heading">Why — The Charm of EoSD</h2>
+            <h2 class="section-title" id="why-heading">Why — The Charm of EoSD</h2>
             <p>EoSD pairs demanding pattern-dodging with a vivid cast and a soundtrack that gives every stage its own mood. Repeated attempts can feel like solving a small visual puzzle: recognize the pattern, find the opening, and make it through.</p>
             <p>It is also a memorable entry point to Touhou's fan community and its many interpretations of Gensokyo. The game invites mastery, but its atmosphere and characters are just as much of the appeal. If Bullet Hells are not for you, than try the infinite amount of fanworks created by some of the most creative people. Fangames come in all stripes: 2d scrollers, RPG, MilSim. There's always something for someone in the Touhou Project Community.</p>
             <figure>
@@ -321,7 +323,7 @@
                 <p class="prompt"><em>Community photograph supplied in the project assets; resized for the page and not AI-generated.</em></p>
                 <figcaption>Fans keep Touhou's characters and music alive through community events.</figcaption>
             </figure>
-            <h3>Reasons to Return</h3>
+            <h3 class="subsection-title">Reasons to Return</h3>
             <ul class="fact-list">
                 <li>Memorable stage themes and character themes.</li>
                 <li>Distinct spell-card patterns that reward practice.</li>
@@ -330,7 +332,7 @@
         </section>
 
         <section id="ai-prompts" aria-labelledby="ai-prompts-heading" hidden>
-            <h2 id="ai-prompts-heading">AI Prompts</h2>
+            <h2 class="section-title" id="ai-prompts-heading">AI Prompts</h2>
             <p>The danmaku illustration in the How section is original SVG artwork created for this page with an AI image prompt.</p>
             <p>The remaining photographs, game cover, map, and character images are existing images supplied in the project assets, not AI-generated.</p>
             <p>The large photographs and map use optimized copies to reduce page loading while preserving their aspect ratios.</p>

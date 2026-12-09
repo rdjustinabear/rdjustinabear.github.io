@@ -49,7 +49,7 @@
             text-align: center;
         }
 
-        header h1 {
+        .site-title {
             margin: 0;
             color: #ffe2b7;
             font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
@@ -71,14 +71,14 @@
             box-shadow: 0 14px 30px rgb(34 16 8 / 38%);
         }
 
-        main h2 {
+        .page-title {
             color: var(--accent-dark);
             line-height: 1.25;
             margin-top: 0;
             text-align: center;
         }
 
-        main h3 {
+        .section-title {
             color: var(--accent-dark);
             line-height: 1.25;
             margin-bottom: 0.4rem;
@@ -176,11 +176,13 @@
 </head>
 <body>
     <header>
-        <h1>Roghann Justin Abear</h1>
+        <!-- The site-title class styles the personal site name. -->
+        <h1 class="site-title">Roghann Justin Abear</h1>
         <p><em>Computer Science senior · Software Engineering</em></p>
     </header>
     <main>
-        <h2>About Me</h2>
+        <!-- The page-title class styles the main page heading. -->
+        <h2 class="page-title">About Me</h2>
         <figure>
             <img src="images/roghann-justin-abear-profile.jpg" alt="Roghann Justin Abear wearing a light blue suit and bow tie" width="350" height="640">
             <figcaption>Roghann Justin Abear</figcaption>
@@ -188,7 +190,8 @@
         <p>I am a senior studying Computer Science with a concentration in Software Engineering and interests in web and mobile development. One day, I may try my hand at making my own personal website using what I learn. I look forward to learning more about web development this semester and collaborating with everyone.</p>
 
         <section>
-            <h3>Background and Work Setup</h3>
+            <!-- The section-title class styles each personal-section heading. -->
+            <h3 class="section-title">Background and Work Setup</h3>
             <dl>
                 <dt>Personal Background</dt>
                 <dd>I was born in Davao City, Mindanao, Philippines, and moved to the United States when I was five years old.</dd>
@@ -211,7 +214,7 @@
         </section>
 
         <section>
-            <h3>Courses I’m Taking and Why</h3>
+            <h3 class="section-title">Courses I’m Taking and Why</h3>
             <ol>
                 <li><strong>ITIS 3130 - Human-Centered Computing:</strong> It seemed very interesting and is required for my degree.</li>
                 <li><strong>ITCS 3112 - Design and Implementation of Object-Oriented Systems:</strong> It is a required course.</li>
@@ -220,7 +223,7 @@
         </section>
 
         <section>
-            <h3>Something to Remember</h3>
+            <h3 class="section-title">Something to Remember</h3>
             <p>I was born and raised in the Philippines, specifically in Davao City on the island of Mindanao.</p>
         </section>
     </main>
